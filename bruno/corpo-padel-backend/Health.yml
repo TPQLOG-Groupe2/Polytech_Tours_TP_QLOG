@@ -8,6 +8,28 @@ http:
   url: "{{baseUrl}}/api/v1/health"
   auth: inherit
 
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test('health endpoint returns 200', () => {
+          expect(res.status).to.eql(200);
+        });
+
+        test('health endpoint returns JSON', () => {
+          const contentType = res.headers['content-type'] || res.headers['Content-Type'] || '';
+          expect(contentType).to.include('application/json');
+        });
+
+        test('health endpoint returns a status string', () => {
+          expect(res.body).to.be.an('object');
+          expect(res.body.status).to.be.a('string');
+        });
+
+        test('health endpoint returns status ok', () => {
+          expect(res.body.status).to.eql('ok');
+        });
+
 settings:
   encodeUrl: true
   timeout: 0
